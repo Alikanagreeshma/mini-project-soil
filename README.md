@@ -2,13 +2,9 @@
 
 # 🌱 SoilSense
 
-### Crop Recommendation & Fertilizer Recommendation System*
+### *Smart Soil Analysis & Crop Recommendation System*
 
 > **Bridging the gap between the farm and the future — one data point at a time.**
-
-<br/>
-
-![SoilSense Banner](https://capsule-render.vercel.app/api?type=waving&color=0:4CAF50,100:1B5E20&height=200&section=header&text=SoilSense&fontSize=60&fontColor=ffffff&fontAlignY=38&desc=Smart%20Soil%20Analysis%20%26%20Crop%20Recommendation&descAlignY=58&descSize=18)
 
 <br/>
 
@@ -20,19 +16,19 @@
 
 <br/>
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-IoT-red?style=flat-square&logo=espressif&logoColor=white)
 ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
 
 <br/>
 
-[![GitHub Stars](https://img.shields.io/github/stars/soilsense/soilsense?style=social)](https://github.com/soilsense/soilsense)
-[![GitHub Forks](https://img.shields.io/github/forks/soilsense/soilsense?style=social)](https://github.com/soilsense/soilsense/fork)
-[![GitHub Issues](https://img.shields.io/github/issues/soilsense/soilsense)](https://github.com/soilsense/soilsense/issues)
+[![GitHub Stars](https://img.shields.io/badge/⭐_Stars-Give_a_Star!-yellow?style=social&logo=github)](https://github.com/Alikanagreeshma/mini-project-soil)
+[![GitHub Forks](https://img.shields.io/badge/🍴_Forks-Fork_it!-blue?style=social&logo=github)](https://github.com/Alikanagreeshma/mini-project-soil/fork)
+[![GitHub Issues](https://img.shields.io/badge/🐛_Issues-Open_an_Issue-red?style=social&logo=github)](https://github.com/Alikanagreeshma/mini-project-soil/issues)
 
 </div>
 
@@ -40,7 +36,7 @@
 
 ## 📖 Overview
 
-**SoilSense** is an end-to-end precision agriculture system that uses **IoT sensors**, **Machine Learning**, and a **MERN stack web dashboard** to monitor soil health in real-time and intelligently recommend the most suitable crops for cultivation.
+**SoilSense** is an end-to-end precision agriculture system that uses **IoT sensors**, **Machine Learning**, and a **Next.js web dashboard** to monitor soil health in real-time and intelligently recommend the most suitable crops and fertilizers for cultivation.
 
 Farmers and agronomists can access live sensor readings and get data-driven crop suggestions — all from a responsive web interface.
 
@@ -53,10 +49,11 @@ Farmers and agronomists can access live sensor readings and get data-driven crop
 | Feature | Description |
 |---|---|
 | 🌡️ **Real-Time Monitoring** | Live soil moisture, temperature & humidity tracking via ESP32 sensors |
-| 🤖 **ML Crop Recommendation** | Ensemble ML model (Random Forest + SVM) predicts optimal crops |
-| 📊 **Web Dashboard** | Interactive React.js dashboard with charts, maps & sensor history |
-| 🔌 **REST API Layer** | Robust Express.js API enabling seamless IoT ↔ Web communication |
-| 🗄️ **Time-Series Storage** | MongoDB stores sensor readings with timestamps for trend analysis |
+| 🌾 **Crop Recommendation** | ML model (Random Forest) predicts the most suitable crop based on soil data |
+| 🧪 **Fertilizer Recommendation** | Separate ML model suggests optimal fertilizer type for the detected conditions |
+| 📊 **Web Dashboard** | Interactive Next.js dashboard with live sensor data & prediction results |
+| 🔌 **REST API Layer** | Python Flask API bridging IoT sensor data and ML inference |
+| 🗄️ **Cloud Storage** | Supabase (PostgreSQL) stores all sensor readings with timestamps |
 | 📱 **Responsive UI** | Mobile-friendly dashboard accessible on any device |
 
 ---
@@ -68,13 +65,14 @@ Farmers and agronomists can access live sensor readings and get data-driven crop
 | Layer | Technology | Purpose |
 |---|---|---|
 | **IoT Hardware** | ESP32 Microcontroller | Edge data collection & Wi-Fi transmission |
-| **Sensors** | DHT11 / DHT22, Capacitive Soil Sensor | Temperature, Humidity, Soil Moisture |
-| **Frontend** | React.js, Chart.js, Axios | Dashboard UI & data visualization |
-| **Backend** | Node.js, Express.js | REST API & business logic |
-| **Database** | MongoDB, Mongoose | Sensor data storage & querying |
-| **ML Engine** | Python, Scikit-learn | Crop prediction models |
-| **ML Models** | Random Forest, SVM | Classification & ensemble prediction |
-| **Communication** | HTTP / REST API | ESP32 → Backend data push |
+| **Sensors** | DHT22, Capacitive Soil Moisture Sensor | Temperature, Humidity, Soil Moisture |
+| **Frontend** | Next.js, TypeScript, Tailwind CSS | Dashboard UI & prediction display |
+| **Database** | Supabase (PostgreSQL) | Cloud sensor data storage & querying |
+| **ML Backend** | Python, Flask | REST API serving crop & fertilizer predictions |
+| **ML Models** | Random Forest, SVM, Scikit-learn | Crop & fertilizer classification |
+| **ML Training Data** | `Crop_recommendation.csv`, `fertilizer_recommendation.csv` | Model training datasets |
+| **Serialized Models** | `.pkl` files (joblib) | Pre-trained models loaded at inference time |
+| **Communication** | HTTP / REST API | ESP32 → Flask API data push |
 | **Dev Tools** | Arduino IDE, Postman, VS Code | Firmware & API development |
 
 </div>
@@ -88,23 +86,20 @@ Farmers and agronomists can access live sensor readings and get data-driven crop
 │                        SOILSENSE SYSTEM                         │
 └─────────────────────────────────────────────────────────────────┘
 
-  [ FIELD LAYER ]              [ CLOUD LAYER ]           [ CLIENT LAYER ]
-  
-  ┌──────────────┐    HTTP     ┌──────────────────┐      ┌─────────────┐
-  │   ESP32 MCU  │ ─────────► │  Express.js API   │ ◄──► │  React.js   │
-  │              │            │  (Node.js Server)  │      │  Dashboard  │
-  │  ┌────────┐  │            └────────┬─────────┘       └─────────────┘
-  │  │ DHT22  │  │                     │                        ▲
-  │  │Sensor  │  │            ┌────────▼──────────┐             │
-  │  └────────┘  │            │     MongoDB        │             │
-  │  ┌────────┐  │            │  (Sensor Records)  │
-  │  │ Soil   │  │            └────────┬───────────┘
-  │  │ Sensor │  │                     │
-  │  └────────┘  │            ┌────────▼───────────┐
-  └──────────────┘            │   Python ML API    │
-                              │ Random Forest + SVM │
-                              │   (Flask/FastAPI)   │
-                              └────────────────────┘
+  [ FIELD LAYER ]              [ BACKEND LAYER ]         [ CLIENT LAYER ]
+
+  ┌──────────────┐    HTTP     ┌──────────────────┐      ┌──────────────┐
+  │   ESP32 MCU  │ ─────────► │   Flask REST API  │ ◄──► │   Next.js    │
+  │              │            │   (Python)        │      │  Dashboard   │
+  │  ┌────────┐  │            └───────┬──────┬────┘      └──────────────┘
+  │  │ DHT22  │  │                    │      │
+  │  │Sensor  │  │           ┌────────▼─┐  ┌─▼──────────────┐
+  │  └────────┘  │           │ Supabase │  │   ML Models    │
+  │  ┌────────┐  │           │(PostgreSQL│  │ crop_model.pkl │
+  │  │ Soil   │  │           │ Database)│  │ fert_model.pkl │
+  │  │Moisture│  │           └──────────┘  │ predict.py     │
+  │  └────────┘  │                         └────────────────┘
+  └──────────────┘
 ```
 
 ---
@@ -112,40 +107,43 @@ Farmers and agronomists can access live sensor readings and get data-driven crop
 ## 📂 Project Structure
 
 ```
-soilsense/
+SOILSENSE/
 │
-├── 📁 client/                  # React.js Frontend
-│   ├── src/
-│   │   ├── components/         # Reusable UI components
-│   │   ├── pages/              # Dashboard, History, Alerts
-│   │   ├── services/           # Axios API calls
-│   │   └── App.jsx
-│   └── package.json
+├── 📁 miniproj_backend/               # Python Flask ML Backend
+│   ├── 📁 data/
+│   │   ├── Crop_recommendation.csv    # Crop model training dataset
+│   │   └── fertilizer_recommendation.csv  # Fertilizer model training dataset
+│   │
+│   ├── app.py                         # Flask app entry point & API routes
+│   ├── predict.py                     # Inference logic (crop + fertilizer)
+│   │
+│   ├── croptrain.py                   # Crop model training script
+│   ├── crop_model.pkl                 # Trained crop prediction model
+│   ├── crop_encoder.pkl               # Label encoder for crop output
+│   ├── crop_type_encoder.pkl          # Encoder for crop type features
+│   ├── cropmodels                     # Saved crop model artifacts
+│   │
+│   ├── fertilizermodels               # Saved fertilizer model artifacts
+│   ├── fertilizetrain.py              # Fertilizer model training script
+│   ├── fertilizer_model.pkl           # Trained fertilizer prediction model
+│   ├── fert_encoder.pkl               # Label encoder for fertilizer output
+│   │
+│   ├── soil_encoder.pkl               # Encoder for soil type features
+│   └── .env.example                   # Environment variable template
 │
-├── 📁 server/                  # Node.js + Express Backend
-│   ├── controllers/            # Route logic
-│   ├── models/                 # Mongoose schemas
-│   ├── routes/                 # API routes
-│   ├── services/               # Business logic services
-│   ├── middleware/             # Auth, error handling
-│   └── index.js
-│
-├── 📁 ml/                      # Python ML Engine
-│   ├── model/
-│   │   ├── train.py            # Model training script
-│   │   ├── predict.py          # Inference endpoint
-│   │   └── model.pkl           # Serialized trained model
-│   ├── data/
-│   │   └── crop_dataset.csv    # Training dataset
-│   └── app.py                  # Flask/FastAPI server
-│
-├── 📁 iot/                     # ESP32 Firmware
-│   ├── soilsense_firmware.ino  # Arduino sketch
-│   └── config.h                # Wi-Fi & API credentials
-│
-├── 📄 .env.example
-├── 📄 docker-compose.yml
-└── 📄 README.md
+└── 📁 miniproj_frontend/              # Next.js Frontend
+    ├── 📁 app/                        # Next.js App Router pages
+    ├── 📁 components/                 # Reusable UI components
+    ├── 📁 hooks/                      # Custom React hooks
+    ├── 📁 lib/                        # Supabase client & utilities
+    ├── 📁 public/                     # Static assets
+    ├── 📁 styles/                     # Global styles
+    ├── next.config.mjs                # Next.js configuration
+    ├── next-env.d.ts                  # TypeScript declarations
+    ├── postcss.config.mjs             # PostCSS / Tailwind config
+    ├── tsconfig.json                  # TypeScript config
+    ├── components.json                # UI component registry
+    └── package.json                   # Dependencies
 ```
 
 ---
@@ -157,7 +155,7 @@ soilsense/
 ```bash
 Node.js >= 18.x
 Python >= 3.9
-MongoDB (local or Atlas)
+Supabase account (free tier works)
 Arduino IDE with ESP32 board support
 ```
 
@@ -166,68 +164,77 @@ Arduino IDE with ESP32 board support
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/soilsense/soilsense.git
-cd soilsense
+git clone https://github.com/Alikanagreeshma/mini-project-soil.git
+cd mini-project-soil
 ```
 
 ---
 
-### 2️⃣ Backend Setup
+### 2️⃣ Backend Setup (Flask ML API)
 
 ```bash
-cd server
-npm install
+cd miniproj_backend
+pip install -r requirements.txt
 
 # Configure environment variables
 cp .env.example .env
-# Fill in: MONGO_URI, PORT, ML_API_URL
+# Fill in: SUPABASE_URL, SUPABASE_KEY, PORT
 
-npm run dev
-# Server starts at http://localhost:5000
+# (Optional) Retrain models
+python croptrain.py
+python fertilizetrain.py
+
+# Start the Flask API
+python app.py
+# API runs at http://localhost:5000
 ```
 
 **`.env` Reference:**
 ```env
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your_supabase_anon_key
 PORT=5000
-MONGO_URI=mongodb+srv://<user>:<password>@cluster.mongodb.net/soilsense
-ML_API_URL=http://localhost:8000
 ```
 
 ---
 
-### 3️⃣ Frontend Setup
+### 3️⃣ Frontend Setup (Next.js)
 
 ```bash
-cd client
+cd miniproj_frontend
 npm install
-npm start
+
+# Configure environment variables
+cp .env.example .env.local
+# Fill in: NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_API_URL
+
+npm run dev
 # App runs at http://localhost:3000
 ```
 
+**`.env.local` Reference:**
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
+
 ---
 
-### 4️⃣ ML Engine Setup
+### 4️⃣ ML Models (Pre-trained)
+
+Models are already serialized as `.pkl` files and loaded automatically by `app.py`. To retrain from scratch:
 
 ```bash
-cd ml
-pip install -r requirements.txt
+cd miniproj_backend
 
-# Train the model
-python model/train.py
+# Retrain crop recommendation model
+python croptrain.py
+# Output: crop_model.pkl, crop_encoder.pkl, crop_type_encoder.pkl
 
-# Start the prediction API
-uvicorn app:app --reload --port 8000
-# ML API runs at http://localhost:8000
-```
-
-**Requirements (`requirements.txt`):**
-```
-scikit-learn==1.3.0
-pandas==2.0.3
-numpy==1.24.3
-fastapi==0.103.1
-uvicorn==0.23.2
-joblib==1.3.2
+# Retrain fertilizer recommendation model
+python fertilizetrain.py
+# Output: fertilizer_model.pkl, fert_encoder.pkl, soil_encoder.pkl
 ```
 
 ---
@@ -277,26 +284,42 @@ POST /api/sensor/data
 }
 ```
 
-### ML Prediction Response
+### Crop Prediction Request → Response
 
 ```json
-POST /api/ml/predict
+POST /predict/crop
 {
+  "N": 80, "P": 40, "K": 35,
   "temperature": 28.4,
   "humidity": 65.2,
-  "soil_moisture": 42.8,
   "ph": 6.5,
-  "nitrogen": 80,
-  "phosphorus": 40,
-  "potassium": 35
+  "rainfall": 200
 }
 
 → Response:
 {
   "recommended_crop": "Rice",
-  "confidence": 0.94,
-  "alternatives": ["Maize", "Sugarcane"],
-  "model_used": "RandomForest"
+  "confidence": 0.94
+}
+```
+
+### Fertilizer Prediction Request → Response
+
+```json
+POST /predict/fertilizer
+{
+  "temperature": 28.4,
+  "humidity": 65.2,
+  "soil_moisture": 42.8,
+  "soil_type": "Clayey",
+  "crop_type": "Rice",
+  "N": 80, "P": 40, "K": 35
+}
+
+→ Response:
+{
+  "recommended_fertilizer": "Urea",
+  "confidence": 0.91
 }
 ```
 
@@ -305,22 +328,24 @@ POST /api/ml/predict
 ## 🧪 Testing
 
 ```bash
-# Backend unit tests
-cd server && npm test
-
 # ML model evaluation
-cd ml && python model/evaluate.py
+cd miniproj_backend && python -m pytest
 
-# API integration test (Postman collection)
-# Import: /docs/SoilSense.postman_collection.json
+# Manual API test (Postman or curl)
+curl -X POST http://localhost:5000/predict/crop \
+  -H "Content-Type: application/json" \
+  -d '{"N":80,"P":40,"K":35,"temperature":28.4,"humidity":65.2,"ph":6.5,"rainfall":200}'
+
+# Frontend build check
+cd miniproj_frontend && npm run build
 ```
 
 | Test Type | Tool | Coverage |
 |---|---|---|
-| Backend Unit Tests | Jest + Supertest | Controllers, Routes |
-| ML Model Evaluation | Scikit-learn metrics | Cross-validation |
-| API Integration | Postman | All endpoints |
-| IoT Simulation | Python mock script | Sensor data injection |
+| ML Model Evaluation | Scikit-learn metrics | Cross-validation, accuracy |
+| API Integration | Postman / curl | `/predict/crop`, `/predict/fertilizer` |
+| Frontend Build | Next.js build | TypeScript type-check & compile |
+| IoT Simulation | Python mock script | Sensor data injection to Flask |
 
 ---
 
@@ -357,13 +382,12 @@ cd ml && python model/evaluate.py
 
 <div align="center">
 
-<img src="https://avatars.githubusercontent.com/u/soilsense" width="100" style="border-radius:50%"/>
+<img src="https://avatars.githubusercontent.com/Alikanagreeshma" width="100" style="border-radius:50%"/>
 
-**Developed with 🌿 by the SoilSense Team**
+**Developed with 🌿 by Alikana Greeshma**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/soilsense)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/soilsense)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-4CAF50?style=for-the-badge&logo=vercel)](https://soilsense.dev)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://linkedin.com/in/alikanagreeshma)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=for-the-badge&logo=github)](https://github.com/Alikanagreeshma)
 
 </div>
 
@@ -392,10 +416,10 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 *If SoilSense helped you or inspired your work, consider giving it a star!*
 *It keeps the project growing — just like good soil keeps crops growing.* 🌾
 
-[![Star this repo](https://img.shields.io/badge/⭐%20Star%20this%20repo-yellow?style=for-the-badge)](https://github.com/soilsense/soilsense)
-[![Fork it](https://img.shields.io/badge/🍴%20Fork%20it-blue?style=for-the-badge)](https://github.com/soilsense/soilsense/fork)
-[![Report Bug](https://img.shields.io/badge/🐛%20Report%20Bug-red?style=for-the-badge)](https://github.com/soilsense/soilsense/issues)
-[![Request Feature](https://img.shields.io/badge/💡%20Request%20Feature-green?style=for-the-badge)](https://github.com/soilsense/soilsense/issues)
+[![Star this repo](https://img.shields.io/badge/⭐%20Star%20this%20repo-yellow?style=for-the-badge)](https://github.com/Alikanagreeshma/mini-project-soil)
+[![Fork it](https://img.shields.io/badge/🍴%20Fork%20it-blue?style=for-the-badge)](https://github.com/Alikanagreeshma/mini-project-soil/fork)
+[![Report Bug](https://img.shields.io/badge/🐛%20Report%20Bug-red?style=for-the-badge)](https://github.com/Alikanagreeshma/mini-project-soil/issues)
+[![Request Feature](https://img.shields.io/badge/💡%20Request%20Feature-green?style=for-the-badge)](https://github.com/Alikanagreeshma/mini-project-soil/issues)
 
 <br/>
 
@@ -407,7 +431,5 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 *SoilSense is built to ensure that never happens — one sensor reading at a time.*
 
 <br/>
-
-![Footer](https://capsule-render.vercel.app/api?type=waving&color=0:1B5E20,100:4CAF50&height=120&section=footer)
 
 </div>
