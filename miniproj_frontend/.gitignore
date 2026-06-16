@@ -70,3 +70,5 @@ coverage/
 # =========================
 # data/*.csv
 # data/*.json
+.next-build/
+tsconfig.tsbuildinfo
