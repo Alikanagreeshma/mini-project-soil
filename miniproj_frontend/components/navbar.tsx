@@ -12,11 +12,18 @@ import { useLanguage, languageNames, type Language } from "@/lib/language-contex
 import { useState } from "react"
 
 interface NavbarProps {
+  userEmail: string | null
   onLoginClick: () => void
   onRegisterClick: () => void
+  onLogoutClick: () => void
 }
 
-export function Navbar({ onLoginClick, onRegisterClick }: NavbarProps) {
+export function Navbar({
+  userEmail,
+  onLoginClick,
+  onRegisterClick,
+  onLogoutClick,
+}: NavbarProps) {
   const { language, setLanguage, t } = useLanguage()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -56,19 +63,36 @@ export function Navbar({ onLoginClick, onRegisterClick }: NavbarProps) {
             </DropdownMenu>
 
             {/* Auth Buttons */}
-            <Button
-              variant="ghost"
-              onClick={onLoginClick}
-              className="rounded-full px-6 hover:bg-secondary"
-            >
-              {t("login")}
-            </Button>
-            <Button
-              onClick={onRegisterClick}
-              className="rounded-full px-6 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25"
-            >
-              {t("register")}
-            </Button>
+            {userEmail ? (
+              <div className="flex items-center gap-3">
+                <span className="max-w-48 truncate text-sm font-medium text-foreground">
+                  {userEmail}
+                </span>
+                <Button
+                  variant="outline"
+                  onClick={onLogoutClick}
+                  className="rounded-full px-6 hover:bg-secondary"
+                >
+                  Logout
+                </Button>
+              </div>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  onClick={onLoginClick}
+                  className="rounded-full px-6 hover:bg-secondary"
+                >
+                  {t("login")}
+                </Button>
+                <Button
+                  onClick={onRegisterClick}
+                  className="rounded-full px-6 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/25"
+                >
+                  {t("register")}
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -103,25 +127,45 @@ export function Navbar({ onLoginClick, onRegisterClick }: NavbarProps) {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button
-            variant="outline"
-            onClick={() => {
-              onLoginClick()
-              setMobileMenuOpen(false)
-            }}
-            className="w-full rounded-xl"
-          >
-            {t("login")}
-          </Button>
-          <Button
-            onClick={() => {
-              onRegisterClick()
-              setMobileMenuOpen(false)
-            }}
-            className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground"
-          >
-            {t("register")}
-          </Button>
+          {userEmail ? (
+            <>
+              <div className="truncate rounded-xl bg-secondary px-4 py-3 text-sm font-medium text-foreground">
+                {userEmail}
+              </div>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  onLogoutClick()
+                  setMobileMenuOpen(false)
+                }}
+                className="w-full rounded-xl"
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  onLoginClick()
+                  setMobileMenuOpen(false)
+                }}
+                className="w-full rounded-xl"
+              >
+                {t("login")}
+              </Button>
+              <Button
+                onClick={() => {
+                  onRegisterClick()
+                  setMobileMenuOpen(false)
+                }}
+                className="w-full rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground"
+              >
+                {t("register")}
+              </Button>
+            </>
+          )}
         </div>
       )}
     </nav>

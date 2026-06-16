@@ -28,12 +28,26 @@ interface SoilData {
 interface InputSectionProps {
   soilData: SoilData
   onChange: (field: keyof SoilData, value: string) => void
+  onAutoFill: () => void
   onAnalyze: () => void
+  isAuthenticated: boolean
+  isAutoFilling: boolean
   isAnalyzing: boolean
 }
 
 const InputSection = forwardRef<HTMLElement, InputSectionProps>(
-  ({ soilData, onChange, onAnalyze, isAnalyzing }, ref) => {
+  (
+    {
+      soilData,
+      onChange,
+      onAutoFill,
+      onAnalyze,
+      isAuthenticated,
+      isAutoFilling,
+      isAnalyzing,
+    },
+    ref
+  ) => {
     const { t } = useLanguage()
 
     const inputFields = [
@@ -115,6 +129,24 @@ const InputSection = forwardRef<HTMLElement, InputSectionProps>(
             <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-primary" />
           </div>
 
+          <div className="mb-8 flex flex-col items-center gap-3">
+            {!isAuthenticated ? (
+              <p className="text-sm font-medium text-red-500">
+                Please login to use this feature
+              </p>
+            ) : null}
+
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onAutoFill}
+              disabled={!isAuthenticated || isAutoFilling}
+              className="h-11 rounded-full px-6 text-sm font-semibold shadow-sm"
+            >
+              {isAutoFilling ? <Spinner /> : "Auto-Fill from Sensor Data"}
+            </Button>
+          </div>
+
           <div className="mb-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             {inputFields.map((field) => {
               const Icon = field.icon
@@ -145,6 +177,7 @@ const InputSection = forwardRef<HTMLElement, InputSectionProps>(
                         type="number"
                         value={soilData[field.key]}
                         onChange={(e) => onChange(field.key, e.target.value)}
+                        disabled={!isAuthenticated}
                         placeholder={field.hint}
                         className="h-12 rounded-2xl border-border/60 bg-white/75 px-4 text-sm shadow-sm transition-all duration-200 hover:border-primary/40 hover:bg-slate-100 focus-visible:border-primary focus-visible:bg-slate-100 focus-visible:ring-primary/20"
                       />

@@ -5,16 +5,24 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useLanguage } from "@/lib/language-context"
 import { useState } from "react"
+import type { User as SupabaseUser } from "@supabase/supabase-js"
 import { supabase } from "@/lib/supabaseClient"   // ✅ ADD THIS
 
 interface AuthModalProps {
   mode: "login" | "register"
   isOpen: boolean
   onClose: () => void
+  onAuthSuccess: (user: SupabaseUser) => void
   onSwitchMode: () => void
 }
 
-export function AuthModal({ mode, isOpen, onClose, onSwitchMode }: AuthModalProps) {
+export function AuthModal({
+  mode,
+  isOpen,
+  onClose,
+  onAuthSuccess,
+  onSwitchMode,
+}: AuthModalProps) {
   const { t } = useLanguage()
   const [isLoading, setIsLoading] = useState(false)
 
@@ -48,6 +56,9 @@ export function AuthModal({ mode, isOpen, onClose, onSwitchMode }: AuthModalProp
       if (result.error) {
         alert(result.error.message)
       } else {
+        if (result.data.user) {
+          onAuthSuccess(result.data.user)
+        }
         alert(mode === "login" ? "Login successful ✅" : "Registered successfully ✅")
         onClose()
       }

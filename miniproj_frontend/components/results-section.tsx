@@ -1,7 +1,6 @@
 "use client"
 
 import { Leaf, Droplets, TrendingUp, Sparkles } from "lucide-react"
-import { Progress } from "@/components/ui/progress"
 import { useLanguage } from "@/lib/language-context"
 
 interface NPKLevels {
@@ -46,7 +45,7 @@ export function ResultsSection({
   ]
 
   return (
-    <section className="py-20 px-4 bg-secondary/30">
+    <section className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 px-4 py-20">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -61,13 +60,11 @@ export function ResultsSection({
         </div>
 
         {/* Results Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Recommended Crop Card */}
-          <div className="relative overflow-hidden bg-card rounded-3xl p-8 border border-border/50 shadow-xl">
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 transition hover:shadow-xl">
             {/* Decorative Background */}
-            <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-primary/10 blur-3xl" />
-
-            <div className="relative">
+            <div>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center">
                   <Leaf className="w-7 h-7 text-primary" />
@@ -81,7 +78,7 @@ export function ResultsSection({
               </div>
 
               <div className="bg-primary/5 rounded-2xl p-6 border border-primary/20">
-                <p className="text-3xl md:text-4xl font-bold text-primary text-balance">
+                <p className="text-3xl font-semibold text-green-700">
                   {recommendedCrop}
                 </p>
               </div>
@@ -89,11 +86,9 @@ export function ResultsSection({
           </div>
 
           {/* Fertilizer Suggestion Card */}
-          <div className="relative overflow-hidden bg-card rounded-3xl p-8 border border-border/50 shadow-xl">
+          <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 transition hover:shadow-xl">
             {/* Decorative Background */}
-            <div className="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-accent/30 blur-3xl" />
-
-            <div className="relative">
+            <div>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-14 h-14 rounded-2xl bg-accent/30 flex items-center justify-center">
                   <Droplets className="w-7 h-7 text-primary" />
@@ -116,7 +111,7 @@ export function ResultsSection({
         </div>
 
         {/* NPK Levels Card */}
-        <div className="bg-card rounded-3xl p-8 border border-border/50 shadow-xl">
+        <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-6 transition hover:shadow-xl">
           <div className="flex items-center gap-3 mb-8">
             <div className="w-14 h-14 rounded-2xl bg-secondary flex items-center justify-center">
               <TrendingUp className="w-7 h-7 text-primary" />
@@ -128,42 +123,42 @@ export function ResultsSection({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {npkItems.map((item) => (
-              <div key={item.key} className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-sm font-bold text-primary">
-                      {item.key}
+            {npkItems.map((item) => {
+              const safeValue = Math.min(Math.max(item.value, 0), 100)
+
+              return (
+                <div key={item.key} className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-sm font-bold text-primary">
+                        {item.key}
+                      </span>
+                      <span className="font-medium text-foreground">{item.label}</span>
+                    </div>
+                    <span className="text-sm font-semibold text-muted-foreground">
+                      {item.value}%
                     </span>
-                    <span className="font-medium text-foreground">{item.label}</span>
                   </div>
-                  <span className="text-sm font-semibold text-muted-foreground">
-                    {item.value}%
-                  </span>
+                  <div className="w-full bg-gray-200 rounded-full overflow-hidden">
+                    <div
+                      className={`h-2 rounded-full transition-all duration-500 ${getStatusColor(item.value)}`}
+                      style={{ width: `${safeValue}%` }}
+                    />
+                  </div>
+                  <div className="flex justify-between text-xs">
+                    <span className={`px-2 py-1 rounded-full font-medium ${
+                      getStatusColor(item.value) === "bg-emerald-500"
+                        ? "bg-emerald-100 text-emerald-700"
+                        : getStatusColor(item.value) === "bg-amber-500"
+                        ? "bg-amber-100 text-amber-700"
+                        : "bg-red-100 text-red-700"
+                    }`}>
+                      {getStatusText(item.value)}
+                    </span>
+                  </div>
                 </div>
-                <div className="relative">
-                  <Progress
-                    value={item.value}
-                    className="h-3 rounded-full bg-secondary"
-                  />
-                  <div
-                    className={`absolute top-0 left-0 h-3 rounded-full transition-all duration-500 ${getStatusColor(item.value)}`}
-                    style={{ width: `${item.value}%` }}
-                  />
-                </div>
-                <div className="flex justify-between text-xs">
-                  <span className={`px-2 py-1 rounded-full font-medium ${
-                    getStatusColor(item.value) === "bg-emerald-500"
-                      ? "bg-emerald-100 text-emerald-700"
-                      : getStatusColor(item.value) === "bg-amber-500"
-                      ? "bg-amber-100 text-amber-700"
-                      : "bg-red-100 text-red-700"
-                  }`}>
-                    {getStatusText(item.value)}
-                  </span>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>
